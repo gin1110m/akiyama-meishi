@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<!--
+============================================================
+ COO株式会社 名刺 ／ 秋山 洋晃 ・ D2Cサミット 6/11
+ 案3「センター格式」— 上部中央に社名＋紺の水平アクセント線、氏名を明朝でセンター
+ シンメトリーで落ち着いた格式型。氏名のみ明朝（Noto Serif JP）で品格を出す。
+------------------------------------------------------------
+ 仕上り 91×55mm 横型・片面 / 白地 / 黒K100主体・紺#16273fはワンポイント（水平線のみ）
+ ※印刷時は塗り足し3mm(97×61mm)を付与。本HTMLは「仕上がり面」プレビュー用。
+============================================================
+-->
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>案3 センター格式 — 秋山 洋晃</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1a1c21; --sub:#3f444c; --mute:#6b7079; --line:#d6d4ce;
+  --navy:#16273f;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{background:#ece9e3;font-family:'Noto Sans JP',sans-serif;color:var(--ink);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+.stage{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px;}
+
+.card{position:relative;width:91mm;height:55mm;background:#fff;overflow:hidden;
+  box-shadow:0 8px 30px rgba(22,39,63,.18);}
+.inner{position:absolute;inset:0;padding:5mm 5.4mm;display:flex;flex-direction:column;align-items:center;}
+
+/* 上段：社名（中央） */
+.company{text-align:center;}
+.company .ja{font-size:3.7mm;font-weight:700;letter-spacing:.06em;color:var(--navy);line-height:1.1;}
+.company .en{font-size:1.95mm;font-weight:500;letter-spacing:.2em;color:var(--mute);
+  margin-top:.6mm;text-transform:uppercase;}
+/* 紺の水平アクセント線（短め・中央・ワンポイント） */
+.rule{width:17mm;height:.8mm;background:var(--navy);margin:2.4mm 0 0;border-radius:.4mm;}
+
+/* 中段：役職＋氏名（明朝・中央・主役） */
+.person{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;}
+.role{font-size:2.6mm;font-weight:500;letter-spacing:.06em;color:var(--sub);}
+.name{font-family:'Noto Serif JP',serif;font-size:6.9mm;font-weight:700;letter-spacing:.1em;
+  color:var(--ink);line-height:1.55;margin-top:1.6mm;}
+.name ruby{ruby-position:over;ruby-align:center;}
+.name rt{font-family:'Noto Sans JP',sans-serif;font-size:1.95mm;font-weight:400;
+  letter-spacing:.16em;color:var(--mute);}
+.name-en{font-size:2.35mm;font-weight:400;letter-spacing:.14em;color:var(--mute);
+  margin-top:1.4mm;text-transform:uppercase;}
+
+/* 下段：連絡先（中央・小）＋ QR（右下・小） */
+.foot{align-self:stretch;position:relative;border-top:1px solid var(--line);padding-top:2.2mm;min-height:14mm;}
+.contact{text-align:center;}
+.contact .row{font-size:2.45mm;font-weight:500;letter-spacing:.01em;color:var(--ink);line-height:1.6;white-space:nowrap;}
+.contact .row .sep{color:var(--mute);margin:0 1.4mm;}
+.contact .row .lbl{color:var(--mute);font-weight:700;font-size:2.1mm;margin-right:.8mm;}
+.qr{position:absolute;right:0;bottom:0;display:flex;flex-direction:column;align-items:center;gap:.7mm;}
+.qr .img{width:11.5mm;height:11.5mm;}
+.qr .img img{width:100%;height:100%;display:block;}
+.qr .cap{font-size:1.75mm;font-weight:500;letter-spacing:.01em;color:var(--sub);white-space:nowrap;}
+.qr .cap b{color:var(--navy);font-weight:700;}
+</style>
+</head>
+<body>
+<div class="stage">
+  <section class="card" aria-label="名刺 案3">
+    <div class="inner">
+      <div class="company">
+        <div class="ja">COO株式会社</div>
+        <div class="en">COO Inc.</div>
+      </div>
+      <div class="rule"></div>
+
+      <div class="person">
+        <div class="role">代表取締役　／　CMO代行</div>
+        <div class="name"><ruby>秋山<rt>あきやま</rt></ruby>　<ruby>洋晃<rt>ひろあき</rt></ruby></div>
+        <div class="name-en">Hiroaki Akiyama</div>
+      </div>
+
+      <div class="foot">
+        <div class="contact">
+          <div class="row"><span class="lbl">E-mail</span>hiroaki.akiyama@cooinc.co.jp</div>
+          <div class="row"><span class="lbl">URL</span>https://cooinc.co.jp<span class="sep">｜</span><span class="lbl">X</span>@akky0429</div>
+        </div>
+        <div class="qr">
+          <div class="img"><img src="assets/qr_line.png" alt="LINE公式 友だち追加QR" width="902" height="902"></div>
+          <div class="cap"><b>LINE</b> 友だち追加</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+</body>
+</html>

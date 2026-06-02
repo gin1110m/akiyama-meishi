@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<!--
+============================================================
+ COO株式会社 名刺 ／ 秋山 洋晃 ・ D2Cサミット 6/11
+ 案2「左右分割・コーポレート」— 上部を中立の縦罫線で2分割（左=社名＋QR / 右=氏名）、
+ 下部はフル幅の連絡先帯。情報が整然と整理される定番レイアウト。
+------------------------------------------------------------
+ 仕上り 91×55mm 横型・片面 / 白地 / 黒K100主体・紺#16273fはワンポイント
+ 縦の区切り線は「中立グレー1px」（色付き左ボーダーでブロックを囲む禁止ルールの対象外）。
+ ※印刷時は塗り足し3mm(97×61mm)を付与。本HTMLは「仕上がり面」プレビュー用。
+============================================================
+-->
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>案2 左右分割 — 秋山 洋晃</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1a1c21; --sub:#3f444c; --mute:#6b7079; --line:#d6d4ce;
+  --navy:#16273f;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{background:#ece9e3;font-family:'Noto Sans JP',sans-serif;color:var(--ink);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+.stage{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px;}
+
+.card{position:relative;width:91mm;height:55mm;background:#fff;overflow:hidden;
+  box-shadow:0 8px 30px rgba(22,39,63,.18);}
+.inner{position:absolute;inset:0;padding:5mm 5.2mm;display:flex;flex-direction:column;}
+
+/* 上段：左右分割（左=社名＋QR / 中立縦罫線 / 右=役職・氏名） */
+.split{flex:1;min-height:0;display:flex;gap:5mm;}
+.left{flex:0 0 29mm;display:flex;flex-direction:column;justify-content:space-between;}
+.company .ja{font-size:3.7mm;font-weight:700;letter-spacing:.02em;color:var(--navy);line-height:1.15;}
+.company .en{font-size:1.95mm;font-weight:500;letter-spacing:.16em;color:var(--mute);
+  margin-top:.6mm;text-transform:uppercase;}
+.qr{display:flex;flex-direction:column;align-items:flex-start;gap:.9mm;}
+.qr .img{width:13.5mm;height:13.5mm;}
+.qr .img img{width:100%;height:100%;display:block;}
+.qr .cap{font-size:1.95mm;font-weight:500;letter-spacing:.02em;color:var(--sub);white-space:nowrap;}
+.qr .cap b{color:var(--navy);font-weight:700;}
+
+/* 中立の縦区切り線（1px・グレー・上段のみ） */
+.divider{flex:0 0 1px;align-self:stretch;background:var(--line);}
+
+/* 右：役職・氏名（主役） */
+.right{flex:1;display:flex;flex-direction:column;justify-content:center;}
+.role{font-size:2.7mm;font-weight:500;letter-spacing:.04em;color:var(--sub);}
+.name{font-size:6.6mm;font-weight:700;letter-spacing:.06em;color:var(--ink);line-height:1.5;margin-top:2mm;}
+.name ruby{ruby-position:over;ruby-align:center;}
+.name rt{font-size:2.0mm;font-weight:400;letter-spacing:.1em;color:var(--mute);}
+.name-en{font-size:2.35mm;font-weight:400;letter-spacing:.12em;color:var(--mute);
+  margin-top:1.4mm;text-transform:uppercase;}
+
+/* 下段：フル幅の連絡先帯（メールも余裕で収まる） */
+.foot{border-top:1px solid var(--line);padding-top:2.4mm;margin-top:3mm;
+  display:grid;grid-template-columns:auto 1fr auto 1fr;column-gap:2.6mm;row-gap:1.1mm;align-items:baseline;}
+.foot dt{font-size:2.2mm;font-weight:700;letter-spacing:.03em;color:var(--mute);white-space:nowrap;}
+.foot dd{font-size:2.45mm;font-weight:500;letter-spacing:.01em;color:var(--ink);white-space:nowrap;}
+.foot .wide{grid-column:2 / 5;}
+</style>
+</head>
+<body>
+<div class="stage">
+  <section class="card" aria-label="名刺 案2">
+    <div class="inner">
+
+      <div class="split">
+        <div class="left">
+          <div class="company">
+            <div class="ja">COO株式会社</div>
+            <div class="en">COO Inc.</div>
+          </div>
+          <div class="qr">
+            <div class="img"><img src="assets/qr_line.png" alt="LINE公式 友だち追加QR" width="902" height="902"></div>
+            <div class="cap"><b>LINE</b> 友だち追加</div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="right">
+          <div class="role">代表取締役　／　CMO代行</div>
+          <div class="name"><ruby>秋山<rt>あきやま</rt></ruby>　<ruby>洋晃<rt>ひろあき</rt></ruby></div>
+          <div class="name-en">Hiroaki Akiyama</div>
+        </div>
+      </div>
+
+      <dl class="foot">
+        <dt>E-mail</dt><dd class="wide">hiroaki.akiyama@cooinc.co.jp</dd>
+        <dt>URL</dt><dd>https://cooinc.co.jp</dd>
+        <dt>X</dt><dd>@akky0429</dd>
+      </dl>
+
+    </div>
+  </section>
+</div>
+</body>
+</html>
